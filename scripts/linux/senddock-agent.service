@@ -1,0 +1,19 @@
+[Unit]
+Description=SendDock encrypted inbox and outbox
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+UMask=0077
+LoadCredentialEncrypted=senddock-pass:%h/.config/senddock-credentials/agent.cred
+ExecStart=%h/.local/bin/senddock agent
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=default.target

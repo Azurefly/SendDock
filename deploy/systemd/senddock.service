@@ -1,0 +1,43 @@
+[Unit]
+Description=SendDock private file transfer service
+After=network.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=senddock
+Group=senddock
+StateDirectory=senddock
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/var/lib/senddock
+Environment=GOMEMLIMIT=88MiB GOMAXPROCS=2
+EnvironmentFile=/etc/senddock/hub.env
+ExecStart=/opt/senddock/bin/senddock hub --listen 127.0.0.1:8787 --client-dir /opt/senddock/installers --data $DATA_DIR --quota-gib $QUOTA_GIB --file-gib $FILE_GIB --reserve-mib $RESERVE_MIB --retention $RETENTION --history $HISTORY
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+MemoryMax=160M
+TasksMax=48
+LimitNOFILE=2048
+
+[Install]
+WantedBy=multi-user.target

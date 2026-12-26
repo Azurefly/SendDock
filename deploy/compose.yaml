@@ -1,0 +1,20 @@
+services:
+  senddock:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: senddock-private:0.3.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - senddock-private:/data
+    cap_drop: [ALL]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      GOMEMLIMIT: 100MiB
+    mem_limit: 192m
+    pids_limit: 64
+volumes:
+  senddock-private: {}
